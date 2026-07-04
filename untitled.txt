@@ -1,0 +1,31 @@
+const pages = ['page-first', 'page-faculty-login', 'page-student-login', 'page-create-account', 'page-landing'];
+
+function showPage(pageId) {
+    pages.forEach(p => document.getElementById(p).classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+}
+
+function loginFaculty() {
+    if(document.getElementById('faculty-pass').value === 'admin') {
+        renderMenu(true);
+        showPage('page-landing');
+    } else { alert("Wrong Password"); }
+}
+
+function renderMenu(isFaculty) {
+    const menu = document.getElementById('menu-container');
+    const sections = ['Requests', 'Attendance', 'Lessons', 'Notes', 'Quizzes', 'Exams', 'Notifications', 'About'];
+    menu.innerHTML = '';
+    sections.forEach(s => {
+        if (!isFaculty && (s === 'Requests' || s === 'Attendance')) return;
+        const btn = document.createElement('button');
+        btn.innerText = s;
+        btn.onclick = () => alert('Opening ' + s);
+        menu.appendChild(btn);
+    });
+}
+
+function submitRequest() {
+    alert("Request submitted to Faculty.");
+    showPage('page-first');
+}

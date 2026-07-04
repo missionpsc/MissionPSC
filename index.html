@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <title>MISSION PSC</title>
+</head>
+<body>
+    <div id="page-first" class="page active">
+        <h1>MISSION PSC</h1>
+        <button onclick="showPage('page-faculty-login')">Faculty Login</button>
+        <button onclick="showPage('page-student-login')">Students Login</button>
+    </div>
+
+    <div id="page-faculty-login" class="page">
+        <h2>Faculty Login</h2>
+        <input type="password" id="faculty-pass" placeholder="Password">
+        <button onclick="loginFaculty()">Login</button>
+    </div>
+
+    <div id="page-student-login" class="page">
+        <h2>Students Login</h2>
+        <input type="text" id="student-code" placeholder="Enter Code (e.g., fthm0001)">
+        <button onclick="loginStudent()">Login</button>
+        <p onclick="showPage('page-create-account')">Create Account</p>
+    </div>
+
+    <div id="page-create-account" class="page">
+        <h2>Create Account</h2>
+        <input type="text" id="reg-name" placeholder="Name">
+        <input type="text" id="reg-dept" placeholder="Department">
+        <button onclick="submitRequest()">Submit Request</button>
+    </div>
+
+    <div id="page-landing" class="page">
+        <header>
+            <h2>MISSION PSC</h2>
+            <h3>DEPARTMENT OF HISTORY</h3>
+            <p>MES MAMPAD COLLEGE</p>
+        </header>
+        <div id="menu-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
